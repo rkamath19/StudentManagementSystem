@@ -15,7 +15,7 @@ public class Student {
 	public Student(String name, int age, String studentId) 
 	{
 		super();
-		if (validateAge(age) && validateName(name) && validateStudentID(studentId)) 
+		if (validateName(name) && validateAge(age) && validateStudentID(studentId)) 
 		{
 			this.name = name;
 			this.age = age;
@@ -58,19 +58,6 @@ public class Student {
 	
 	
 	// Validation Method
-	public boolean validateAge(int age) 
-	{
-		if (age >= 19 && age <=35)
-		{
-			return true;
-		}
-		else
-		{
-			System.err.println("Invalid Age! Student age must be between 19 and 35.");
-			return false;
-		}
-	}
-	
 	public boolean validateName(String name) 
 	{
 		String nameRegex = "^[a-zA-Z\\s]+$";
@@ -83,6 +70,19 @@ public class Student {
 		else 
 		{
 			System.err.println("Invalid Name! Please enter alphabets only.");
+			return false;
+		}
+	}
+	
+	public boolean validateAge(int age) 
+	{
+		if (age >= 19 && age <=35)
+		{
+			return true;
+		}
+		else
+		{
+			System.err.println("Invalid Age! Student age must be between 19 and 35.");
 			return false;
 		}
 	}
